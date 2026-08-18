@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"corte_certero"
+display_name = "Corte Certero"
+base_damage = 5
+multiplier_bonus = 0.2
+heal_amount = 0
+card_color = Color(0.68, 0.3, 0.45, 1)
+description = "Sabe exactamente dónde cortar."

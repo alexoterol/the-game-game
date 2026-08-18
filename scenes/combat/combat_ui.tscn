@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8n3k7m2p9wxz"]
+
+[ext_resource type="Script" path="res://scenes/combat/combat_ui.gd" id="1_script"]
+
+[node name="CombatUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.02, 0.02, 0.03, 0.82)
+mouse_filter = 1
+
+[node name="PlayerHpLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 300.0
+offset_bottom = 34.0
+text = "Jugador"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 38.0
+offset_right = 300.0
+offset_bottom = 58.0
+
+[node name="EnemyNameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 660.0
+offset_top = 14.0
+offset_right = 940.0
+offset_bottom = 34.0
+horizontal_alignment = 2
+
+[node name="EnemyHpBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = 660.0
+offset_top = 38.0
+offset_right = 940.0
+offset_bottom = 58.0
+
+[node name="LogLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 180.0
+offset_top = 90.0
+offset_right = 780.0
+offset_bottom = 120.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DamagePreviewLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 410.0
+offset_top = 280.0
+offset_right = 550.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Daño: 0"
+
+[node name="PlayButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 410.0
+offset_top = 318.0
+offset_right = 550.0
+offset_bottom = 358.0
+disabled = true
+text = "Jugar Mano"
+
+[node name="HandContainer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 390.0
+offset_right = 940.0
+offset_bottom = 520.0
+theme_override_constants/separation = 12
+alignment = 1

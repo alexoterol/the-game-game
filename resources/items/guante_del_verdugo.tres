@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"guante_del_verdugo"
+display_name = "Guante del Verdugo"
+description = "Cada golpe pesa un poco más. (+3 daño por mano jugada)"
+item_color = Color(0.7, 0.25, 0.2, 1)
+max_hp_bonus = 0
+flat_damage_bonus = 3
+mult_bonus = 0.0
+hand_size_bonus = 0

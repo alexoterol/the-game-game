@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"vela_negra"
+display_name = "Vela Negra"
+description = "Arde sin consumirse. (+10 HP máx., +0.15 mult por mano)"
+item_color = Color(0.15, 0.15, 0.18, 1)
+max_hp_bonus = 10
+flat_damage_bonus = 0
+mult_bonus = 0.15
+hand_size_bonus = 0

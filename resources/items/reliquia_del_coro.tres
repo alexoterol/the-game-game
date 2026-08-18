@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"reliquia_del_coro"
+display_name = "Reliquia del Coro"
+description = "Un eco constante que amplifica todo lo demás. (+0.2 mult por mano)"
+item_color = Color(0.6, 0.4, 0.75, 1)
+max_hp_bonus = 0
+flat_damage_bonus = 0
+mult_bonus = 0.2
+hand_size_bonus = 0

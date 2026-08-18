@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tercer_ojo"
+display_name = "Tercer Ojo"
+description = "Ves una carta más de lo que deberías. (+1 tamaño de mano)"
+item_color = Color(0.4, 0.55, 0.65, 1)
+max_hp_bonus = 0
+flat_damage_bonus = 0
+mult_bonus = 0.0
+hand_size_bonus = 1

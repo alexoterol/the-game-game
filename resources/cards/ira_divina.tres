@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ira_divina"
+display_name = "Ira Divina"
+base_damage = 0
+multiplier_bonus = 1.0
+heal_amount = 0
+card_color = Color(0.5, 0.15, 0.85, 1)
+description = "Ni los santos gritan tan fuerte."

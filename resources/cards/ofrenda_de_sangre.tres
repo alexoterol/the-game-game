@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ofrenda_de_sangre"
+display_name = "Ofrenda de Sangre"
+base_damage = 10
+multiplier_bonus = 0.0
+heal_amount = -5
+card_color = Color(0.5, 0.08, 0.12, 1)
+description = "Se paga con lo que sangra."

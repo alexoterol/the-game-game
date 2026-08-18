@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"frenesi"
+display_name = "Frenesí"
+base_damage = 1
+multiplier_bonus = 0.4
+heal_amount = 0
+card_color = Color(0.6, 0.28, 0.55, 1)
+description = "El golpe importa menos que el ansia."

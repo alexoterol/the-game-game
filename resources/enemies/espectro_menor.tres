@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"espectro_menor"
+display_name = "Espectro Menor"
+max_hp = 25
+attack_damage = 4
+enemy_color = Color(0.4, 0.42, 0.5, 1)
+visual_scale = 0.85

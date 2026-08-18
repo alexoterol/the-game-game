@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"golpe"
+display_name = "Golpe"
+base_damage = 6
+multiplier_bonus = 0.0
+card_color = Color(0.75, 0.3, 0.25, 1)
+description = "Un golpe directo y confiable."

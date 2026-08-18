@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"el_heraldo"
+display_name = "El Heraldo"
+max_hp = 120
+attack_damage = 10
+enemy_color = Color(0.2, 0.02, 0.08, 1)
+visual_scale = 1.8
+enrage_hp_percent = 0.4
+enrage_attack_damage = 18

@@ -11,13 +11,19 @@ config_version=5
 [application]
 
 config/name="Malakai"
-run/main_scene="res://scenes/world/world.tscn"
+run/main_scene="res://scenes/hub/hub.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 InputBootstrap="*res://autoloads/input_bootstrap.gd"
+EventBus="*res://autoloads/event_bus.gd"
+CardDatabase="*res://autoloads/card_database.gd"
+ItemDatabase="*res://autoloads/item_database.gd"
+SaveManager="*res://autoloads/save_manager.gd"
+RunManager="*res://autoloads/run_manager.gd"
+GameManager="*res://autoloads/game_manager.gd"
 
 [display]
 

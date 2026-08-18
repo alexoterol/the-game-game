@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"beso_vampirico"
+display_name = "Beso Vampírico"
+base_damage = 8
+multiplier_bonus = 0.0
+heal_amount = 6
+card_color = Color(0.55, 0.15, 0.3, 1)
+description = "Un intercambio íntimo y cruel."

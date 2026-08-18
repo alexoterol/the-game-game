@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"sed_de_sangre"
+display_name = "Sed de Sangre"
+base_damage = 3
+multiplier_bonus = 0.25
+card_color = Color(0.65, 0.25, 0.5, 1)
+description = "Cuanto más golpeás, más querés golpear."

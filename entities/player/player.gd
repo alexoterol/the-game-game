@@ -12,8 +12,8 @@ extends CharacterBody2D
 @export var dash_duration: float = 0.3
 @export var dash_cooldown: float = 0.5
 
-# Traversal ability gate, unlocked at runtime by pickups (see DashPickup).
-# Fase 4's meta-progression save system will seed this on game start instead.
+# Traversal ability gate. Seeded from SaveManager (meta-progression) at
+# _ready() below; DashPickup permanently unlocks it there when first found.
 @export var dash_unlocked: bool = false
 
 var can_dash: bool = true
@@ -25,6 +25,7 @@ var last_safe_position: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	last_safe_position = global_position
+	dash_unlocked = SaveManager.dash_unlocked
 
 
 func _physics_process(_delta: float) -> void:

@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqk1n8m3w5jxt"]
+
+[ext_resource type="Script" path="res://scenes/combat/reward_ui.gd" id="1_script"]
+
+[node name="RewardUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.02, 0.02, 0.03, 0.82)
+mouse_filter = 1
+
+[node name="TitleLabel" type="Label" parent="."]
+offset_left = 180.0
+offset_top = 80.0
+offset_right = 780.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Elegí una carta"
+
+[node name="RewardContainer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 160.0
+offset_right = 940.0
+offset_bottom = 400.0
+theme_override_constants/separation = 20
+alignment = 1

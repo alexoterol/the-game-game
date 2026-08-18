@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://bk8p3n6m1w4qy"]
+
+[ext_resource type="PackedScene" path="res://systems/camera/room_camera_zone.tscn" id="1_camzone"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="2_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/threshold_guardian.tres" id="3_guardian_data"]
+[ext_resource type="Resource" path="res://resources/enemies/carnicero.tres" id="4_carnicero_data"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(960, 32)
+
+[node name="RoomSanctum" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.11, 0.06, 0.07, 1)
+mouse_filter = 2
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(480, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Floor"]
+offset_left = -480.0
+offset_top = -16.0
+offset_right = 480.0
+offset_bottom = 16.0
+color = Color(0.16, 0.13, 0.19, 1)
+mouse_filter = 2
+
+[node name="Guardian" parent="." instance=ExtResource("2_enemy")]
+position = Vector2(280, 460)
+enemy_data = ExtResource("3_guardian_data")
+
+[node name="Carnicero" parent="." instance=ExtResource("2_enemy")]
+position = Vector2(650, 458)
+enemy_data = ExtResource("4_carnicero_data")
+
+[node name="RoomCameraZone" parent="." instance=ExtResource("1_camzone")]
+position = Vector2(480, 270)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"corazon_de_piedra"
+display_name = "Corazón de Piedra"
+description = "Tu cuerpo se endurece. Más vida, menos miedo. (+15 HP máx.)"
+item_color = Color(0.55, 0.55, 0.6, 1)
+max_hp_bonus = 15
+flat_damage_bonus = 0
+mult_bonus = 0.0
+hand_size_bonus = 0

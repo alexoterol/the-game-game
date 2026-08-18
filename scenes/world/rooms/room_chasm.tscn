@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dv2n7q4k1m8xr"]
+[gd_scene load_steps=8 format=3 uid="uid://dv2n7q4k1m8xr"]
 
 [ext_resource type="PackedScene" path="res://systems/camera/room_camera_zone.tscn" id="1_camzone"]
 [ext_resource type="Script" path="res://entities/hazards/pit_reset_zone.gd" id="2_pitscript"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="3_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/espectro_menor.tres" id="4_espectro_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(330, 32)
@@ -59,6 +61,10 @@ script = ExtResource("2_pitscript")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PitResetZone"]
 shape = SubResource("RectangleShape2D_pit")
+
+[node name="Enemy" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(850, 465)
+enemy_data = ExtResource("4_espectro_data")
 
 [node name="RoomCameraZone" parent="." instance=ExtResource("1_camzone")]
 position = Vector2(480, 270)

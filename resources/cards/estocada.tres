@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"estocada"
+display_name = "Estocada"
+base_damage = 11
+multiplier_bonus = 0.0
+heal_amount = 0
+card_color = Color(0.78, 0.32, 0.22, 1)
+description = "Certera y sin adornos."

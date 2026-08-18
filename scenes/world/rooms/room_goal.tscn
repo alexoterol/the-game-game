@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cx7m4k9p2n6wv"]
+[gd_scene load_steps=6 format=3 uid="uid://cx7m4k9p2n6wv"]
 
 [ext_resource type="PackedScene" path="res://systems/camera/room_camera_zone.tscn" id="1_camzone"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy.tscn" id="2_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/el_heraldo.tres" id="3_boss_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(960, 32)
@@ -35,6 +37,10 @@ position = Vector2(960, 270)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
 shape = SubResource("RectangleShape2D_wall")
+
+[node name="Boss" parent="." instance=ExtResource("2_enemy")]
+position = Vector2(450, 444)
+enemy_data = ExtResource("3_boss_data")
 
 [node name="GoalMarker" type="Polygon2D" parent="."]
 position = Vector2(700, 452)

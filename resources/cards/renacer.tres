@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"renacer"
+display_name = "Renacer"
+base_damage = 0
+multiplier_bonus = 0.0
+heal_amount = 15
+card_color = Color(0.9, 0.82, 0.55, 1)
+description = "Lo que muere aquí, vuelve distinto."
