@@ -25,6 +25,10 @@ SaveManager="*res://autoloads/save_manager.gd"
 RunManager="*res://autoloads/run_manager.gd"
 GameManager="*res://autoloads/game_manager.gd"
 
+[gui]
+
+theme/custom="res://assets/ui/game_theme.tres"
+
 [display]
 
 window/size/viewport_width=960

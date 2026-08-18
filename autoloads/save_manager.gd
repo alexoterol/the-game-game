@@ -12,18 +12,27 @@ const SAVE_PATH := "user://save_data.cfg"
 # A brand new save starts with this subset of the 23 cards already usable;
 # the rest are only obtained by picking them as a combat reward (see
 # RewardUI._on_reward_chosen), which permanently unlocks them via this file.
-const DEFAULT_STARTER_CARD_IDS: Array[String] = ["golpe", "tajo", "punalada", "furia", "bendicion"]
+# Deliberately more than CombatUI.HAND_SIZE (5): a starter deck the exact
+# size of one hand has zero draw variance — you'd replay the identical hand
+# every single turn until your first reward. 7 gives the very first fight
+# some shuffle variety too, not just fights after it.
+const DEFAULT_STARTER_CARD_IDS: Array[String] = ["golpe", "tajo", "punalada", "furia", "bendicion", "aranazo", "estocada"]
 
 # Items have no starter set at all — every one of them is found, never given.
 const DEFAULT_STARTER_ITEM_IDS: Array[String] = []
 
+const DEFAULT_MASTER_VOLUME_PERCENT := 100.0
+const MASTER_BUS_INDEX := 0
+
 var unlocked_card_ids: Array[String] = []
 var unlocked_item_ids: Array[String] = []
 var dash_unlocked: bool = false
+var master_volume_percent: float = DEFAULT_MASTER_VOLUME_PERCENT
 
 
 func _ready() -> void:
 	load_data()
+	_apply_master_volume()
 
 
 func load_data() -> void:
@@ -33,6 +42,7 @@ func load_data() -> void:
 		unlocked_card_ids = DEFAULT_STARTER_CARD_IDS.duplicate()
 		unlocked_item_ids = DEFAULT_STARTER_ITEM_IDS.duplicate()
 		dash_unlocked = false
+		master_volume_percent = DEFAULT_MASTER_VOLUME_PERCENT
 		return
 
 	var loaded_card_ids: Array = config.get_value("progress", "unlocked_card_ids", DEFAULT_STARTER_CARD_IDS)
@@ -40,6 +50,7 @@ func load_data() -> void:
 	var loaded_item_ids: Array = config.get_value("progress", "unlocked_item_ids", DEFAULT_STARTER_ITEM_IDS)
 	unlocked_item_ids.assign(loaded_item_ids)
 	dash_unlocked = config.get_value("progress", "dash_unlocked", false)
+	master_volume_percent = config.get_value("settings", "master_volume_percent", DEFAULT_MASTER_VOLUME_PERCENT)
 
 
 func save_data() -> void:
@@ -47,7 +58,22 @@ func save_data() -> void:
 	config.set_value("progress", "unlocked_card_ids", unlocked_card_ids)
 	config.set_value("progress", "unlocked_item_ids", unlocked_item_ids)
 	config.set_value("progress", "dash_unlocked", dash_unlocked)
+	config.set_value("settings", "master_volume_percent", master_volume_percent)
 	config.save(SAVE_PATH)
+
+
+## Sole owner of "what does this percent mean for the audio bus" — callers
+## (PauseMenu's slider) just pass a 0-100 percent, no dB/bus knowledge needed.
+func set_master_volume(percent: float) -> void:
+	master_volume_percent = percent
+	_apply_master_volume()
+	save_data()
+
+
+func _apply_master_volume() -> void:
+	var bus_db := linear_to_db(master_volume_percent / 100.0) if master_volume_percent > 0.0 else -80.0
+	AudioServer.set_bus_volume_db(MASTER_BUS_INDEX, bus_db)
+	AudioServer.set_bus_mute(MASTER_BUS_INDEX, master_volume_percent <= 0.0)
 
 
 func unlock_card(card_id: StringName) -> void:

@@ -12,9 +12,21 @@ signal combat_finished(victory: bool)
 const HAND_SIZE := 5
 const ENEMY_ATTACK_DELAY_SEC := 0.6
 const HIT_PARTICLES_SCENE: PackedScene = preload("res://scenes/combat/hit_particles.tscn")
+const FLOATING_TEXT_SCENE: PackedScene = preload("res://scenes/combat/floating_text.tscn")
 
 const DAMAGE_COLOR := Color(0.85, 0.25, 0.2)
 const HEAL_COLOR := Color(0.3, 0.8, 0.4)
+
+# Procedurally-generated placeholder SFX (see assets/audio/) — no real audio
+# assets exist for this project yet. Three players, not one, because a
+# single hand-play can trigger more than one category at once (e.g. a card
+# that both damages the enemy AND costs the player HP) and one player would
+# just cut the first sound off before it's heard.
+const SFX_CARD_PLAY: AudioStream = preload("res://assets/audio/card_play.tres")
+const SFX_HIT: AudioStream = preload("res://assets/audio/hit.tres")
+const SFX_HEAL: AudioStream = preload("res://assets/audio/heal.tres")
+const SFX_VICTORY: AudioStream = preload("res://assets/audio/victory.tres")
+const SFX_DEFEAT: AudioStream = preload("res://assets/audio/defeat.tres")
 
 var _enemy_data: EnemyData
 var _enemy_hp: int
@@ -31,6 +43,9 @@ var _selected_indices: Array[int] = []
 @onready var _damage_preview_label: Label = %DamagePreviewLabel
 @onready var _play_button: Button = %PlayButton
 @onready var _log_label: Label = %LogLabel
+@onready var _action_player: AudioStreamPlayer = %ActionPlayer
+@onready var _impact_player: AudioStreamPlayer = %ImpactPlayer
+@onready var _outcome_player: AudioStreamPlayer = %OutcomePlayer
 
 
 func _ready() -> void:
@@ -82,7 +97,7 @@ func _refresh_hand_ui() -> void:
 		button.toggle_mode = true
 		button.custom_minimum_size = Vector2(140, 180)
 		button.text = card.get_summary_text()
-		button.add_theme_color_override("font_color", card.card_color)
+		CardVisuals.style_button(button, card.card_color)
 		button.toggled.connect(_on_card_toggled.bind(i))
 		_hand_container.add_child(button)
 
@@ -137,6 +152,9 @@ func _update_damage_preview() -> void:
 
 
 func _on_play_pressed() -> void:
+	_action_player.stream = SFX_CARD_PLAY
+	_action_player.play()
+
 	var damage := _calculate_damage()
 	var heal := _calculate_heal()
 	_selected_indices.sort()
@@ -153,11 +171,17 @@ func _on_play_pressed() -> void:
 	if damage > 0:
 		_shake_screen(4.0)
 		_spawn_hit_particles(_bar_center(_enemy_hp_bar), DAMAGE_COLOR)
+		_spawn_floating_text(_bar_center(_enemy_hp_bar), damage, false)
+		_impact_player.stream = SFX_HIT
+		_impact_player.play()
 
 	if heal != 0:
 		RunManager.player_hp = clampi(RunManager.player_hp + heal, 0, RunManager.player_max_hp)
 		_update_player_hp_bar()
 		_spawn_hit_particles(_bar_center(_player_hp_bar), HEAL_COLOR if heal > 0 else DAMAGE_COLOR)
+		_spawn_floating_text(_bar_center(_player_hp_bar), absi(heal), heal > 0)
+		_impact_player.stream = SFX_HEAL if heal > 0 else SFX_HIT
+		_impact_player.play()
 		if heal < 0:
 			_shake_screen(8.0)
 
@@ -195,6 +219,9 @@ func _enemy_attack() -> void:
 	_update_player_hp_bar()
 	_shake_screen(8.0)
 	_spawn_hit_particles(_bar_center(_player_hp_bar), DAMAGE_COLOR)
+	_spawn_floating_text(_bar_center(_player_hp_bar), damage, false)
+	_impact_player.stream = SFX_HIT
+	_impact_player.play()
 	_set_log("%s ataca%s: -%d HP." % [_enemy_data.display_name, " (¡furioso!)" if enraged else "", damage])
 
 	if RunManager.player_hp <= 0:
@@ -208,6 +235,8 @@ func _enemy_attack() -> void:
 func _end_combat(victory: bool) -> void:
 	_set_log("¡Victoria!" if victory else "Derrota...")
 	_play_button.disabled = true
+	_outcome_player.stream = SFX_VICTORY if victory else SFX_DEFEAT
+	_outcome_player.play()
 	await get_tree().create_timer(1.0).timeout
 	combat_finished.emit(victory)
 
@@ -240,3 +269,10 @@ func _spawn_hit_particles(at_position: Vector2, particle_color: Color) -> void:
 	var particles: CPUParticles2D = HIT_PARTICLES_SCENE.instantiate()
 	add_child(particles)
 	particles.burst(at_position, particle_color)
+
+
+func _spawn_floating_text(at_position: Vector2, amount: int, is_heal: bool) -> void:
+	var popup: Label = FLOATING_TEXT_SCENE.instantiate()
+	add_child(popup)
+	var display_text := ("+%d" if is_heal else "-%d") % amount
+	popup.setup(at_position, display_text, HEAL_COLOR if is_heal else DAMAGE_COLOR)

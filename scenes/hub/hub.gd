@@ -3,10 +3,13 @@ extends Control
 ## SaveManager directly — the hub never touches RunManager, since nothing
 ## here is run-scoped) and starts a new run on request.
 
+const SFX_UI_CLICK: AudioStream = preload("res://assets/audio/ui_click.tres")
+
 @onready var _cards_label: Label = %CardsLabel
 @onready var _items_label: Label = %ItemsLabel
 @onready var _dash_label: Label = %DashLabel
 @onready var _start_button: Button = %StartButton
+@onready var _click_player: AudioStreamPlayer = %ClickPlayer
 
 
 func _ready() -> void:
@@ -27,4 +30,6 @@ func _refresh_labels() -> void:
 
 
 func _on_start_pressed() -> void:
+	_click_player.stream = SFX_UI_CLICK
+	_click_player.play()
 	GameManager.start_run()

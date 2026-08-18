@@ -10,8 +10,10 @@ extends CanvasLayer
 signal reward_chosen
 
 const CHOICE_COUNT := 3
+const SFX_UI_CLICK: AudioStream = preload("res://assets/audio/ui_click.tres")
 
 @onready var _reward_container: HBoxContainer = %RewardContainer
+@onready var _click_player: AudioStreamPlayer = %ClickPlayer
 
 
 func show_rewards() -> void:
@@ -39,16 +41,19 @@ func _make_reward_button(reward: Resource) -> Button:
 
 	if reward is CardData:
 		button.text = "%s\n\n%s" % [reward.get_summary_text(), reward.description]
-		button.add_theme_color_override("font_color", reward.card_color)
+		CardVisuals.style_button(button, reward.card_color)
 	else:
 		var item := reward as ItemData
 		button.text = item.get_summary_text()
-		button.add_theme_color_override("font_color", item.item_color)
+		CardVisuals.style_button(button, item.item_color)
 
 	return button
 
 
 func _on_reward_chosen(reward: Resource) -> void:
+	_click_player.stream = SFX_UI_CLICK
+	_click_player.play()
+
 	if reward is CardData:
 		RunManager.active_deck.append(reward)
 		SaveManager.unlock_card(reward.id)

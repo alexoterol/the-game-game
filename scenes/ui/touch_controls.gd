@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var _right_button: Button = %RightButton
 @onready var _jump_button: Button = %JumpButton
 @onready var _dash_button: Button = %DashButton
+@onready var _pause_button: Button = %PauseButton
 
 
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	_bind(_right_button, &"move_right")
 	_bind(_jump_button, &"jump")
 	_bind(_dash_button, &"dash")
+	_bind(_pause_button, &"pause")
 
 
 func _bind(button: Button, action: StringName) -> void:

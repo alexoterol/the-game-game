@@ -41,3 +41,12 @@ offset_right = 920.0
 offset_bottom = 500.0
 focus_mode = 0
 text = "JUMP"
+
+[node name="PauseButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 890.0
+offset_top = 16.0
+offset_right = 940.0
+offset_bottom = 56.0
+focus_mode = 0
+text = "II"

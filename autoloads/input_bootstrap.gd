@@ -10,6 +10,7 @@ const ACTIONS: Dictionary = {
 	&"move_right": [KEY_D, KEY_RIGHT],
 	&"jump": [KEY_SPACE, KEY_W, KEY_UP],
 	&"dash": [KEY_SHIFT, KEY_K],
+	&"pause": [KEY_ESCAPE, KEY_P],
 }
 
 

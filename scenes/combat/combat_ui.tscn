@@ -77,3 +77,12 @@ offset_right = 940.0
 offset_bottom = 520.0
 theme_override_constants/separation = 12
 alignment = 1
+
+[node name="ActionPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="ImpactPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="OutcomePlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
