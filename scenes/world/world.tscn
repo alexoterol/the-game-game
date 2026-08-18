@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpj2x9n5v1lqt"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/rooms/room_entrance.tscn" id="1_entrance"]
+[ext_resource type="PackedScene" path="res://scenes/world/rooms/room_chasm.tscn" id="2_chasm"]
+[ext_resource type="PackedScene" path="res://scenes/world/rooms/room_vertical.tscn" id="3_vertical"]
+[ext_resource type="PackedScene" path="res://scenes/world/rooms/room_goal.tscn" id="4_goal"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="6_touch"]
+
+[node name="World" type="Node2D"]
+
+[node name="RoomEntrance" parent="." instance=ExtResource("1_entrance")]
+position = Vector2(0, 0)
+
+[node name="RoomChasm" parent="." instance=ExtResource("2_chasm")]
+position = Vector2(960, 0)
+
+[node name="RoomVertical" parent="." instance=ExtResource("3_vertical")]
+position = Vector2(1920, 0)
+
+[node name="RoomGoal" parent="." instance=ExtResource("4_goal")]
+position = Vector2(2880, 0)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(100, 460)
+
+[node name="TouchControls" parent="." instance=ExtResource("6_touch")]

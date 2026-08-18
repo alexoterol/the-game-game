@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8m1n6y2a4hxu"]
+
+[ext_resource type="Script" path="res://scenes/ui/touch_controls.gd" id="1_script"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="LeftButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 420.0
+offset_right = 120.0
+offset_bottom = 500.0
+focus_mode = 0
+text = "◀"
+
+[node name="RightButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 140.0
+offset_top = 420.0
+offset_right = 220.0
+offset_bottom = 500.0
+focus_mode = 0
+text = "▶"
+
+[node name="DashButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 700.0
+offset_top = 420.0
+offset_right = 780.0
+offset_bottom = 500.0
+focus_mode = 0
+text = "DASH"
+
+[node name="JumpButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 820.0
+offset_top = 420.0
+offset_right = 920.0
+offset_bottom = 500.0
+focus_mode = 0
+text = "JUMP"

@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://dv2n7q4k1m8xr"]
+
+[ext_resource type="PackedScene" path="res://systems/camera/room_camera_zone.tscn" id="1_camzone"]
+[ext_resource type="Script" path="res://entities/hazards/pit_reset_zone.gd" id="2_pitscript"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(330, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
+size = Vector2(340, 100)
+
+[node name="RoomChasm" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.09, 0.08, 0.11, 1)
+mouse_filter = 2
+
+[node name="FloorLeft" type="StaticBody2D" parent="."]
+position = Vector2(165, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorLeft"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="ColorRect" type="ColorRect" parent="FloorLeft"]
+offset_left = -165.0
+offset_top = -16.0
+offset_right = 165.0
+offset_bottom = 16.0
+color = Color(0.16, 0.13, 0.19, 1)
+mouse_filter = 2
+
+[node name="FloorRight" type="StaticBody2D" parent="."]
+position = Vector2(795, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorRight"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="ColorRect" type="ColorRect" parent="FloorRight"]
+offset_left = -165.0
+offset_top = -16.0
+offset_right = 165.0
+offset_bottom = 16.0
+color = Color(0.16, 0.13, 0.19, 1)
+mouse_filter = 2
+
+[node name="ChasmVisual" type="ColorRect" parent="."]
+offset_left = 330.0
+offset_top = 484.0
+offset_right = 630.0
+offset_bottom = 540.0
+color = Color(0.03, 0.02, 0.04, 1)
+mouse_filter = 2
+
+[node name="PitResetZone" type="Area2D" parent="."]
+position = Vector2(480, 560)
+script = ExtResource("2_pitscript")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitResetZone"]
+shape = SubResource("RectangleShape2D_pit")
+
+[node name="RoomCameraZone" parent="." instance=ExtResource("1_camzone")]
+position = Vector2(480, 270)
